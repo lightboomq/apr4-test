@@ -1,0 +1,41 @@
+# --- Системные файлы ---
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Зависимости ---
+# Игнорируем папки node_modules во всем монорепозитории
+node_modules/
+/dist
+/build
+/.next/
+/out
+
+# --- Секреты и Конфигурации (ВАЖНО!) ---
+# Никогда не отправляйте доступы от базы Amvera в Git
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.env.local
+
+# --- Специфика ORM (Prisma / Drizzle) ---
+# Игнорируем локальную SQLite базу, если используете её для тестов
+/*.db
+/*.db-journal
+
+# --- Специфика инструментов монорепозитория ---
+.turbo/
+.nx/
+.rush/
+
+# --- Исключения для Amvera ---
+# Конфигурационный файл деплоя ДОЛЖЕН быть в Git, 
+# убедимся, что он случайно не заигнорен
+!amvera.yml
